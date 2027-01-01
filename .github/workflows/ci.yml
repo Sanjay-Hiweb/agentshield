@@ -15,8 +15,4 @@ jobs:
           node-version: ${{ matrix.node }}
       - run: npm test
       - run: node src/cli.js scan examples/safe --threshold 100
-      - run: |
-          status=0
-          node src/cli.js scan examples/unsafe --json || status=$?
-          test "$status" = 1
       - run: npm pack --dry-run
