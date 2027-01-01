@@ -13,7 +13,7 @@ Use Node.js 22+ on Linux or macOS. From this project's root run
 
 ```sh
 node src/cli.js scan examples/safe
-node src/cli.js scan examples/unsafe  # expected exit 1
+node src/cli.js scan .  # scan any repo; exit 1 below threshold
 npm test
 ```
 
@@ -25,7 +25,6 @@ mkdir -p ../shield-tools
 cd ../shield-tools
 npm install --ignore-scripts --no-audit --no-fund ../AgentShield/agentshield-scan-1.0.0.tgz
 npx agentshield-scan scan .
-npx --no-install agentshield scan ../AgentShield/examples/unsafe
 ```
 
 Or run it directly from npm:
