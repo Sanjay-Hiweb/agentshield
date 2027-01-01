@@ -3,7 +3,7 @@ import fs from "node:fs";
 import { scan } from "./scan.js";
 
 const usage =
-  "agentshield scan [directory] [--threshold 0-100] [--fix] [--json | --html [report.html]]";
+  "agentshield mcp\nagentshield scan [directory] [--threshold 0-100] [--fix] [--json | --html [report.html]]";
 function parse(args) {
   if (args.shift() !== "scan") throw Error();
   const opts = {};
@@ -68,7 +68,9 @@ function html(r) {
 }
 
 const args = process.argv.slice(2);
-if (args.includes("--help") || args.includes("-h")) console.log(usage);
+if (args.length === 1 && args[0] === "mcp")
+  await (await import("./mcp.js")).serve();
+else if (args.includes("--help") || args.includes("-h")) console.log(usage);
 else {
   let opts;
   try {
