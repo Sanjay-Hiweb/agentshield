@@ -1,0 +1,36 @@
+{
+  "name": "agentshield-scan",
+  "version": "1.0.0",
+  "description": "Offline repository preflight checks for coding agents",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "agentshield-scan": "src/cli.js",
+    "agentshield": "src/cli.js"
+  },
+  "files": [
+    "src"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "author": "Sanjay Kumar",
+  "homepage": "https://github.com/Sanjay-Hiweb/agentshield",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Sanjay-Hiweb/agentshield.git"
+  },
+  "keywords": [
+    "ai-agent",
+    "security",
+    "mcp",
+    "secrets",
+    "prompt-injection",
+    "cli",
+    "codex",
+    "claude-code"
+  ]
+}
