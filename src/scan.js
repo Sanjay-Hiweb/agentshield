@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-import { inspect } from "./rules.js";
+import { inspect, rules } from "./rules.js";
 
 const limit = 2 * 1024 * 1024;
 const excluded = new Set([".git", "node_modules"]);
@@ -124,9 +124,8 @@ export function scan(root, { fix = false, threshold = 80 } = {}) {
               file: clean(file),
               line: 1,
               id: "ignore",
-              points: 10,
-              message:
-                "Missing ignore rule · Add the filename to .gitignore and check tracking.",
+              points: rules.ignore[0],
+              message: rules.ignore[1],
             });
         }
       } catch {

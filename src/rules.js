@@ -1,6 +1,10 @@
 import { basename } from "node:path";
 
-const rules = {
+export const rules = {
+  ignore: [
+    10,
+    "Missing ignore rule · Add the filename to .gitignore and check tracking.",
+  ],
   credential: [35, "Possible credential · Rotate it and use a secret store."],
   privateKey: [40, "Private key · Revoke and remove it from history."],
   environment: [10, "Local environment file · Keep it outside agent access."],
