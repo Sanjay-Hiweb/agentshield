@@ -1,6 +1,6 @@
 {
   "name": "agentshield-scan",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Offline repository preflight checks for coding agents",
   "license": "MIT",
   "type": "module",
@@ -27,10 +27,12 @@
     "ai-agent",
     "security",
     "mcp",
+    "mcp-server",
     "secrets",
     "prompt-injection",
     "cli",
     "codex",
-    "claude-code"
+    "claude-code",
+    "cursor"
   ]
 }

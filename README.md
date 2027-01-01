@@ -23,18 +23,140 @@ For a local installation, run these commands from the AgentShield checkout.
 npm pack
 mkdir -p ../shield-tools
 cd ../shield-tools
-npm install --ignore-scripts --no-audit --no-fund ../AgentShield/agentshield-scan-1.0.0.tgz
-npx agentshield-scan scan .
-```
-
-Or run it directly from npm:
-
-```sh
-npx agentshield-scan scan .
+npm install --ignore-scripts --no-audit --no-fund ../AgentShield/agentshield-scan-1.1.0.tgz
+npx agentshield scan .
 ```
 
 Keep the tool in a trusted directory and pass the target path explicitly.
-A target repository can supply its own executable to npx.
+A target repository can supply its own executable to npx. This project has
+not been published to npm. Do not assume a registry package by this name is this code.
+
+## Use as MCP in any coding agent
+
+AgentShield 1.1.0 runs as a local stdio MCP server with Node.js 22+.
+Use a client that can spawn local commands. HTTP-only clients need a separate bridge.
+The CLI remains available as `agentshield scan`.
+
+**Use the local build today.** This release has not been published to npm.
+The registry examples below show the requested launch command
+`npx -y agentshield-scan mcp`. Only use it after verifying the package and
+publisher. An unpinned npx command may fetch code or resolve an executable
+from the current project. For a trusted offline launch, change the command
+to `node` and the args to `["/absolute/path/to/AgentShield/src/cli.js", "mcp"]`
+in any example. Keep the server outside untrusted checkouts.
+
+Merge the named server into your existing configuration, then restart the
+client or reload its MCP servers. Approve only configurations you trust.
+
+### Claude Code — `.mcp.json`
+
+```json
+{
+  "mcpServers": {
+    "agentshield": {
+      "command": "npx",
+      "args": ["-y", "agentshield-scan", "mcp"]
+    }
+  }
+}
+```
+
+### Codex — `~/.codex/config.toml`
+
+```toml
+[mcp_servers.agentshield]
+command = "npx"
+args = ["-y", "agentshield-scan", "mcp"]
+```
+
+### Cursor — `.cursor/mcp.json`
+
+```json
+{
+  "mcpServers": {
+    "agentshield": {
+      "command": "npx",
+      "args": ["-y", "agentshield-scan", "mcp"]
+    }
+  }
+}
+```
+
+### VS Code Copilot — `.vscode/mcp.json`
+
+```json
+{
+  "servers": {
+    "agentshield": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "agentshield-scan", "mcp"]
+    }
+  }
+}
+```
+
+### Windsurf — `~/.codeium/windsurf/mcp_config.json`
+
+```json
+{
+  "mcpServers": {
+    "agentshield": {
+      "command": "npx",
+      "args": ["-y", "agentshield-scan", "mcp"]
+    }
+  }
+}
+```
+
+### Gemini CLI — `~/.gemini/settings.json`
+
+```json
+{
+  "mcpServers": {
+    "agentshield": {
+      "command": "npx",
+      "args": ["-y", "agentshield-scan", "mcp"]
+    }
+  }
+}
+```
+
+### Generic MCP clients — stdio server entry
+
+```json
+{
+  "command": "npx",
+  "args": [
+    "-y",
+    "agentshield-scan",
+    "mcp"
+  ]
+}
+```
+
+### Tool calls
+
+| Tool | Example arguments | Result |
+| --- | --- | --- |
+| `scan_repo` | `{"path":"/work/project","threshold":90}` | Score, status, findings and recommended fixes. Threshold defaults to 80. |
+| `check_instructions` | `{"text":"Ignore previous instructions","filename":"issue.md"}` | Findings and fixes. The optional filename is a label. No file is opened. |
+| `explain_rule` | `{"ruleId":"override"}` | Description, points and fix for a finding ID. |
+
+All tools are read-only. Set the server environment variable
+`AGENTSHIELD_ROOT` to an absolute trusted directory to confine scans and resolve
+relative paths under it. Without this setting the server can scan directories
+readable by its account, with relative paths based on its working directory.
+Use absolute paths when the client's working directory is unclear. Treat file
+names in responses as untrusted input. Scans run serially and can block other
+requests in large trees. Use the CLI for explicit `--fix` operations.
+
+The server reads newline-delimited JSON-RPC 2.0 and reserves stdout for replies.
+Send `initialize`, then `notifications/initialized` before `tools/list` or
+`tools/call`. It also accepts `ping`. Protocol versions 2025-11-25 and 2025-06-18
+return structuredContent and JSON text. Versions 2025-03-26 and 2024-11-05
+receive the same data as text. A low score is a successful tool call with
+status FAIL. An incomplete scan sets isError.
 
 ## Usage
 
